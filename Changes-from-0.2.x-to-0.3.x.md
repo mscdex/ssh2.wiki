@@ -19,7 +19,7 @@
 
 * Parsing behavior for RFC4716 public keys now more closely matches that described in the RFC.
 
-* `sftp.readdir()` now allows a `path` instead of a `handle` as the first argument. Passing in a `path` will retrieve the entire listing of that directory (whereas using a `handle` *could* return only a portion of the listing at a time).
+* The SFTP `readdir()` now allows a `path` in addition to a `handle` as the first argument. Passing in a `path` will retrieve the entire listing of that directory (whereas using a `handle` *could* return only a portion of the listing at a time).
 
 
 **Misc:**
