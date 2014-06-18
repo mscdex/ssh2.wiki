@@ -2,7 +2,9 @@
 
 * `ChannelStream` objects from `exec()` or `shell()` have a `stderr` property now that is a separate Readable stream containing only data incoming on stderr. Before 0.3, stderr data was indicated by a second argument passed to 'data' event handlers.
 
-* Some SFTP method signatures were updated to match that of their node (v0.10.x) fs module counterparts (e.g. `appendFile()`). 
+* Some SFTP method signatures were updated to match that of their node (v0.10.x) fs module counterparts (e.g. `appendFile()`).
+
+* SFTP `readdir()` now matches the behavior of `fs.readdir()` in that the '.' and '..' are removed from the directory listing.
 
 
 **Improvements:**
