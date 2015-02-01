@@ -1,6 +1,8 @@
 **Backwards incompatibilities:**
 
-(none)
+* `pingInterval` has been removed in favor of the approach taken by OpenSSH for detecting dead connections. The `keepaliveInterval` and `keepaliveCountMax` options are now used instead. Also like OpenSSH, this keepalive behavior is disabled by default.
+
+* `agentForward` has been moved from being a connection-wide setting to a per-request (e.g. an explicit option for `exec()` and `shell()`) setting.
 
 
 **Improvements:**
@@ -11,4 +13,8 @@
 
 * Server implementations added for both SSH2 and SFTP (although the SFTP server support is just a straight up SFTP stream from `ssh2-streams`, whereas a separate, high-level server API exists for SSH2).
 
+* Added access to implementation-specific features, such as OpenSSH's "no more sessions" request and forwarding (in both directions) of UNIX domain sockets.
+
 * Simplified channel handling by combining Channel/ChannelStream classes.
+
+* Added support for PPK (PuTTY's native key) format in addition to the OpenSSH key format.
