@@ -2,9 +2,6 @@
 
 * `pingInterval` connection option has been removed in favor of the approach taken by OpenSSH for detecting dead connections. The old mechanism relied on the OS to know when the connection was pronounced dead. The OS settings for determining this can vary, so it's not a very reliable solution. The `keepaliveInterval` and `keepaliveCountMax` options are now used instead. Also, like OpenSSH, this keepalive behavior is disabled by default.
 
-* `agentForward` connection option has been moved from being a connection-wide setting to a per-request (e.g. as an explicit option for `exec()` and `shell()`) setting.
-
-
 **Improvements:**
 
 * Significantly faster SSH2 and SFTP protocol parsers.
@@ -18,3 +15,5 @@
 * Simplified channel handling by combining Channel/ChannelStream classes.
 
 * Added support for PPK (PuTTY's native key) format in addition to the OpenSSH key format.
+
+* `agentForward` can be set on a per-request (e.g. `exec()` or `shell()`) basis instead of being connection-wide.
