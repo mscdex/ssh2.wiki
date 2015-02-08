@@ -16,4 +16,4 @@
 
 * Added support for PPK (PuTTY's native key) format in addition to the OpenSSH key format.
 
-* `agentForward` can be set on a per-request (e.g. `exec()` or `shell()`) basis instead of being connection-wide.
+* `agentForward` can be set on a per-request (e.g. `exec()` or `shell()`) basis instead of being specified upfront at `connect()` time. However, due to OpenSSH's implementation of this feature, once agent forwarding is successfully enabled it will always be enabled for the life of the connection (even if you pass `agentForward: true` to `exec()` or `shell()`). Additional agent forwarding requests for a connection will be ignored.
