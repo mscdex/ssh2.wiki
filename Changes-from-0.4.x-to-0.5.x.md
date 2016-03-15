@@ -10,7 +10,7 @@
 
 ## Notable Improvements
 
-* Support for connection (zlib) compression (node v0.10+).
+* Support for connection compression (node v0.10+).
 
 * Support for ECDH for key exchange (node v0.12+).
 
