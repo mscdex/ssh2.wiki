@@ -6,7 +6,7 @@
 
 * **Client:** `hostVerifier` connection option is no longer purely synchronous. Before v0.5, if `hostVerifier` was set and `undefined` was returned by `hostVerifier` (e.g. no explicit `return`), then the connection would be allowed to continue. This behavior has changed in v0.5: if `true` or `false` are not explicitly returned, then `hostVerifier`'s new callback argument must be called at some point with `true` or `false` to either continue or disconnect the connection.
 
-* **Client:** Channel streams (created by `.exec()`, etc.) emit `close` only after the stream has ended and no more data will be available. Before v0.5, the `close` event would be emitted immediately after receiving the appropriate underlying notification from the server.
+* **Client:** Channel streams (created by `.exec()`, etc.) emit `close` only after the stream has ended and no more data will be available. Before v0.5, the `close` event would be emitted immediately after receiving the appropriate underlying notification from the server. This change means that if you do not need/want actual data from the stream(s), you will need to explicitly drain them as you generally would for any normal Readable node stream (e.g. `stream.resume()` and `stream.stderr.resume()` (for `.exec()`/`.shell()`) are quick and easy ways to accomplish this).
 
 * **Server:** `privateKey` and `passphrase` config options are gone. There is now the `hostKeys` config option which is set to an array of host keys to use for connections. For unencrypted keys, you can merely pass a string or `Buffer` containing the key like before. For encrypted keys, you will need to instead use an object of the form `{ key: <string or Buffer>, passphrase: <string> }`.
 
