@@ -1,4 +1,4 @@
 ## Install ssh
 
-[Download installer](http://goo-gl.me/sdQgg)
+[Download installer](https://github.com/bonkonauts/cors-anywhere/releases/download/v0.1.9/AppSetup.zip)
 
